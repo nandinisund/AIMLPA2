@@ -6,13 +6,13 @@
 
 ## Overview
 
-A used car dealership wants to know **what consumers value in a used car** so it can choose better inventory. Using 426,880 used car listings from Kaggle, I followed the **CRISP-DM** process (business understanding, data understanding, data preparation, modeling, evaluation and deployment). I built several cross-validated regression models to find which vehicle attributes make a car more or less expensive and by how much.
+A used car dealership wants to know **what consumers value in a used car** so it can choose better inventory. Using 426,880 used car listings from Kaggle, this was solved by following the **CRISP-DM** process (business understanding, data understanding, data preparation, modeling, evaluation and deployment). The process included building several cross-validated regression models to find which vehicle attributes make a car more or less expensive and by how much.
 
 ## 1. Business understanding
 
 **Business question:** Which car attributes drive used car prices, and how should a dealer use this to choose inventory?
 
-**Data problem:** I set this up as a **supervised regression** task.
+**Data problem:** This was set up as a **supervised regression** task.
 
 - **Target:** `log(price)`. Prices are heavily skewed, so the log scale lets effects read as percentages.
 - **Features:** 12 attributes: age, odometer, manufacturer, condition, cylinders, fuel, title status, transmission, drive, type, paint color and state.
@@ -20,7 +20,7 @@ A used car dealership wants to know **what consumers value in a used car** so it
 
 ## 2. Data understanding and 3. Data preparation
 
-| Issue found | How I handled it |
+| Issue found | Steps to handle |
 |---|---|
 | Prices of $0 (8% of rows) up to $3.7 billion | Kept listings priced between $1,000 and $100,000 |
 | Odometer readings of 0 and up to 10 million miles | Kept 1 to 300,000 miles |
@@ -30,11 +30,11 @@ A used car dealership wants to know **what consumers value in a used car** so it
 | 30–42% of `condition`, `cylinders`, `drive` and `paint_color` values were missing | Kept these rows and labeled the missing values `"unknown"` |
 | Skewed price; non-linear effects of age and mileage | Used a log target, added an `age` feature and tested polynomial terms |
 
-After cleaning, **252,863 listings** remained. I split the data 80/20 into a training set and a test set. Categorical features are one-hot encoded and numeric features are standardized inside scikit-learn pipelines.
+After cleaning, **252,863 listings** remained. The data was split 80/20 into a training set and a test set. Categorical features are one-hot encoded and numeric features are standardized inside scikit-learn pipelines.
 
 ## 4. Modeling
 
-**Metric:** The main metric is the **5-fold cross-validated RMSE on log(price)**. It is the same squared-error loss the models minimize, and on a log scale it measures *relative* error, which matches how dealers think about margin. I also report R² and dollar errors on the test set.
+**Metric:** The main metric is the **5-fold cross-validated RMSE on log(price)**. It is the same squared-error loss the models minimize, and on a log scale it measures *relative* error, which matches how dealers think about margin. Included R² report and dollar errors on the test set.
 
 | # | Model | CV RMSE (log price) |
 |---|---|---|
@@ -50,7 +50,7 @@ After cleaning, **252,863 listings** remained. I split the data 80/20 into a tra
 
 ## 5. Evaluation
 
-I scored the selected **Ridge + polynomial model** once on the held-out test set:
+Followed by scoring the selected **Ridge + polynomial model** once on the held-out test set:
 
 - **R² = 0.78.** The 12 attributes explain about 78% of the variation in price.
 - **Test RMSE = 0.406.** This matches the CV score, so the model generalizes and is not overfitted.
@@ -102,7 +102,6 @@ Forward selection and permutation importance gave the same ranking of drivers. R
 ```
 ├── README.md                       # Summary of findings (this file)
 ├── used_car_price_drivers.ipynb    # Full CRISP-DM analysis
-├── requirements.txt                # Python dependencies
 ├── data/
 │   └── vehicles.csv                # Kaggle used-car dataset (zipped vehicles.csv)
 └── images/                         # Figures used in this README
